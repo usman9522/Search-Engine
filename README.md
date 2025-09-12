@@ -362,8 +362,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Institution**: University Computer Science Department
 - **Assignment**: Binary Search Tree Implementation for Search Engine
 - **References**: 
-  - [Assignment Document](https://docs.google.com/document/assignment-link) *(Replace with actual link)*
-  - [Assignment Files](https://drive.google.com/assignment-files) *(Replace with actual link)*
+  - [Assignment Document](https://docs.google.com/document/d/1JjWTLVmz0yZjB2A1SK27ooDlG-xsmv-g/edit?pli=1&tab=t.0) 
+  - [Assignment Files](https://drive.google.com/file/d/1H7rjpVfJlC-81QENDqz-H_8hPW7wWTBJ/view) 
 
 ## Badges
 
@@ -372,17 +372,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ![Python](https://img.shields.io/badge/python-3.7+-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux%20%7C%20macos-lightgrey)
 
-## Changelog
-
-### v1.0.0 (2024-01-XX)
-- **Added**: Initial BST-based search engine implementation
-- **Added**: Hybrid memory/disk storage strategy
-- **Added**: Interactive CLI with query timing
-- **Added**: Frequency-based probability ranking
-- **Added**: Cross-platform build and run scripts
-
-### v0.9.0 (2024-01-XX)
-- **Added**: Basic BST implementation
-- **Added**: File chunking for disk storage
-- **Added**: Top 50 queries report generation
 
