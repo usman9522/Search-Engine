@@ -1,0 +1,22 @@
+# search-history.txt is missing from the repository
+# This file should contain one query per line representing user search history
+# Based on the original code (line 38), it should contain 9,930,936 total queries
+# 
+# To use this project:
+# 1. Obtain the original search-history.txt file from the assignment
+# 2. Place it in this directory (data/raw/search-history.txt)
+# 3. Run: python scripts/build_dataset.py
+#
+# Format expected:
+# query1
+# query2
+# query3
+# ...
+#
+# Example content:
+fagot
+rootstalk
+gewgaw
+prorevisionist
+monodelphian
+# ... (9,930,936 total lines)
