@@ -70,6 +70,8 @@ After downloading the assignment files:
 2. Place `search-results.txt` and `search-history.txt` in the `data/raw/` directory
 3. Ensure files are UTF-8 encoded to avoid parsing issues
 
+> **⚠️ Important Note**: The original `search-history.txt` file is not included in this repository. You need to obtain it from the original assignment files. A template showing the expected format is provided at `data/raw/search-history.txt.example`. Without this file, the `build_dataset.py` script cannot run, but the existing processed data allows testing of the search functionality.
+
 ## Build & Run Instructions
 
 ### Prerequisites
