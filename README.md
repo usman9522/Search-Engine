@@ -129,21 +129,11 @@ P("python") = 150 / 10,000 = 0.015 = 1.5%
 
 ## BST Construction
 
-### Node Structure
-```python
-class Node:
-    def __init__(self, query, urls):
-        self.query = query      # Search term (string)
-        self.urls = urls        # Comma-separated URL list
-        self.left = None        # Left child (lexicographically smaller)
-        self.right = None       # Right child (lexicographically larger)
-```
+The Binary Search Tree is built using the following approach:
 
-### Construction Rules
-
-1. **Lexicographic Ordering**: Nodes ordered alphabetically by query string
+1. **Lexicographic Ordering**: Queries are ordered alphabetically
 2. **Top 10,000 Rule**: Only highest-frequency queries stored in BST memory
-3. **Balanced Construction**: BST built from sorted array for O(log n) height
+3. **Balanced Construction**: BST built for optimal O(log n) search performance
 4. **Tie-Breaking**: Queries with identical frequencies maintain alphabetical order
 
 ### Memory vs File Storage
@@ -204,14 +194,9 @@ $ echo $?
 - **Disk**: O(total_queries × avg_url_count) for remaining queries
 
 ### Performance Hotpaths
-1. **BST traversal**: Cache-friendly due to balanced structure
+1. **BST traversal**: Optimized structure for fast queries
 2. **File chunking**: Reduces I/O by grouping related queries
 3. **Binary search**: Fast file location for disk queries
-
-### I/O Considerations
-- Files chunked by first letter and hash for faster disk access
-- Sequential reads within files to minimize seek time
-- Memory-mapped files could be used for larger datasets
 
 ## Reports Generation
 
@@ -294,61 +279,7 @@ python -m pytest tests/test_io.py
 └── README.md              # This file
 ```
 
-## Repository Reorganization Commands
 
-### Creating New Directory Structure
-
-**Bash (Linux/macOS):**
-```bash
-# Create new directory structure
-mkdir -p src/{core,io,cli,utils}
-mkdir -p data/{raw,processed,urls}
-mkdir -p scripts tests reports docs
-
-# Move existing files to new structure
-git mv aaaaaa_code1_to_make_files.py src/core/dataset_builder.py
-git mv aaaaa_code2_to_search_query.py src/cli/search_engine.py
-git mv search-results.txt data/raw/
-git mv top_50.txt reports/
-git mv sorted_first_10000_urlssss.txt data/processed/
-git mv sorted_remaining_urlssss.txt data/processed/
-git mv files_name.txt data/processed/
-
-# Move query-specific .txt files to urls directory
-for file in *.txt; do
-  if [[ "$file" != "top_50.txt" && "$file" != "search-results.txt" && "$file" != "sorted_"* && "$file" != "files_name.txt" ]]; then
-    git mv "$file" data/urls/
-  fi
-done
-
-# Create empty requirements.txt
-touch requirements.txt
-```
-
-**PowerShell (Windows):**
-```powershell
-# Create new directory structure
-New-Item -ItemType Directory -Force -Path src\core, src\io, src\cli, src\utils
-New-Item -ItemType Directory -Force -Path data\raw, data\processed, data\urls
-New-Item -ItemType Directory -Force -Path scripts, tests, reports, docs
-
-# Move existing files to new structure
-git mv aaaaaa_code1_to_make_files.py src\core\dataset_builder.py
-git mv aaaaa_code2_to_search_query.py src\cli\search_engine.py
-git mv search-results.txt data\raw\
-git mv top_50.txt reports\
-git mv sorted_first_10000_urlssss.txt data\processed\
-git mv sorted_remaining_urlssss.txt data\processed\
-git mv files_name.txt data\processed\
-
-# Move query-specific .txt files to urls directory
-Get-ChildItem -Name "*.txt" | Where-Object { 
-  $_ -notmatch "^(top_50|search-results|sorted_|files_name)\.txt$" 
-} | ForEach-Object { git mv $_ data\urls\ }
-
-# Create empty requirements.txt
-New-Item -ItemType File -Name requirements.txt
-```
 
 ## Quickstart
 
@@ -376,31 +307,6 @@ python3 scripts/profile.py --memory-queries 10 --file-queries 10
 
 ## FAQ / Troubleshooting
 
-### Git Issues
-
-**"src refspec main does not match any"**
-```bash
-git checkout -b main
-git push -u origin main
-```
-
-**"Updates were rejected because the remote contains work"**
-```bash
-git pull --rebase origin main
-# Resolve conflicts if any, then:
-git push origin main
-```
-
-### Large Files and Git LFS
-
-For files larger than 50MB, Git LFS is recommended:
-```bash
-git lfs install
-git lfs track "data/raw/*.txt"
-git add .gitattributes
-git commit -m "Configure Git LFS for large data files"
-```
-
 ### Windows Newline Issues
 
 If experiencing parsing errors on Windows:
@@ -412,22 +318,11 @@ with open('file.txt', 'r', encoding='utf-8', newline='') as f:
 
 ### Encoding Issues
 
-For non-ASCII characters in search queries:
-```bash
-# Ensure files are UTF-8 encoded
-file -i data/raw/search-results.txt
-# Should show: charset=utf-8
-
-# Convert if necessary (Linux/Mac):
-iconv -f ISO-8859-1 -t UTF-8 input.txt > output.txt
-```
+Ensure files are UTF-8 encoded for proper handling of special characters.
 
 ### Memory Issues with Large Datasets
 
-If experiencing memory issues:
-1. Reduce the top-k threshold from 10,000 to 5,000
-2. Increase file chunk size to reduce file count
-3. Consider using memory-mapped files for large datasets
+If experiencing memory issues, consider reducing the top-k threshold from 10,000 to 5,000 queries in memory.
 
 ## Performance Benchmarks
 
@@ -451,11 +346,7 @@ Based on testing with the provided dataset:
 ### Development Setup
 ```bash
 # Install development dependencies
-pip install pytest pytest-cov black flake8
-
-# Run linting
-black src/ scripts/ tests/
-flake8 src/ scripts/ tests/
+pip install pytest pytest-cov
 
 # Run tests with coverage
 pytest --cov=src tests/
@@ -495,27 +386,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Added**: File chunking for disk storage
 - **Added**: Top 50 queries report generation
 
-## Reproducibility
-
-### Environment
-- **Python Version**: 3.7+
-- **Operating System**: Cross-platform (Windows, Linux, macOS)
-- **Dependencies**: Python standard library only
-
-### Seeds and Determinism
-- Frequency calculation is deterministic
-- BST construction uses stable sorting
-- File chunking follows consistent hashing
-- No random elements introduced
-
-### Validation Checksum
-After running `build_dataset.py`, verify data integrity:
-```bash
-# Expected file count in data/urls/
-find data/urls/ -name "*.txt" | wc -l
-# Should match the number in data/processed/files_name.txt
-
-# Verify top 50 queries
-head -1 reports/top_50_queries.csv
-# Should show the highest frequency query
-```
